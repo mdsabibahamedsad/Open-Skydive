@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2faff" />
+      <stop offset="0.55" stop-color="#d8edff" />
+      <stop offset="1" stop-color="#b9dcff" />
+    </linearGradient>
+    <linearGradient id="cloud" x1="96" y1="70" x2="416" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e6f8ff" />
+      <stop offset="0.34" stop-color="#8fdcff" />
+      <stop offset="0.68" stop-color="#3b9dff" />
+      <stop offset="1" stop-color="#1a52ff" />
+    </linearGradient>
+    <radialGradient id="glow" cx="0.32" cy="0.26" r="0.64">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95" />
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.12" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="ptr" x1="215" y1="190" x2="320" y2="372" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1d2b58" />
+      <stop offset="1" stop-color="#0a1030" />
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#1f6cff" flood-opacity="0.35" />
+    </filter>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#tile)" />
+  <rect x="16.5" y="16.5" width="479" height="479" rx="111.5" fill="none" stroke="#ffffff" stroke-opacity="0.9" stroke-width="5" />
+  <g filter="url(#soft)">
+    <g fill="url(#cloud)" stroke="#ffffff" stroke-width="18">
+      <circle cx="256" cy="124" r="92" />
+      <circle cx="371" cy="190" r="92" />
+      <circle cx="371" cy="322" r="92" />
+      <circle cx="256" cy="388" r="92" />
+      <circle cx="141" cy="322" r="92" />
+      <circle cx="141" cy="190" r="92" />
+      <circle cx="256" cy="256" r="118" />
+    </g>
+    <g fill="url(#cloud)">
+      <circle cx="256" cy="124" r="92" />
+      <circle cx="371" cy="190" r="92" />
+      <circle cx="371" cy="322" r="92" />
+      <circle cx="256" cy="388" r="92" />
+      <circle cx="141" cy="322" r="92" />
+      <circle cx="141" cy="190" r="92" />
+      <circle cx="256" cy="256" r="118" />
+    </g>
+    <circle cx="256" cy="252" r="200" fill="url(#glow)" />
+    <path d="M232 214 L386 272 L280 366 Z" fill="url(#ptr)" stroke="url(#ptr)" stroke-width="50" stroke-linejoin="round" transform="translate(256 266) scale(0.84) translate(-256 -266)" />
+  </g>
+</svg>

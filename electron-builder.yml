@@ -1,0 +1,51 @@
+appId: io.github.mdsabibahamedsad.openskydive
+productName: Open Skydive
+copyright: Copyright © 2026 Open Skydive contributors
+
+directories:
+  output: release
+
+files:
+  - dist/**/*
+  - package.json
+  - LICENSE
+
+asar: true
+
+win:
+  icon: build/icon.png
+  target:
+    - nsis
+    - portable
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+
+mac:
+  icon: build/icon.png
+  category: public.app-category.productivity
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+    - target: zip
+      arch:
+        - x64
+        - arm64
+  hardenedRuntime: false
+  extendInfo:
+    NSAppleEventsUsageDescription: Open Skydive sends clicks and key presses to the apps you ask it to use.
+    NSCameraUsageDescription: Not used. Open Skydive only captures the screen.
+    NSMicrophoneUsageDescription: Open Skydive uses the microphone for voice commands when you turn on Voice mode.
+
+linux:
+  icon: build/icon.png
+  category: Utility
+  target:
+    - AppImage
+    - deb
+  maintainer: Open Skydive contributors (https://github.com/mdsabibahamedsad/Open-Skydive)

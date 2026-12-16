@@ -1,0 +1,278 @@
+:root {
+  --ov-text: #0c1426;
+  --ov-accent: #2f8fff;
+  --ov-bg: rgba(255, 255, 255, 0.94);
+  --ov-font: 15px;
+  --ov-ok: #12a150;
+  --ov-amber: #c2740a;
+  --ov-red: #e5484d;
+  --ov-shadow: 0 18px 46px rgba(20, 50, 110, 0.28), 0 2px 8px rgba(20, 50, 110, 0.12);
+  --ov-grad: linear-gradient(135deg, #6ecbff, var(--ov-accent) 55%, #1e5bff);
+  font-family: "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  user-select: none;
+}
+
+.ov-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ov-root [data-hotspot="true"],
+.ov-root [data-hotspot="true"] * {
+  pointer-events: auto;
+}
+
+.ov-svg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+  transition: opacity 0.35s ease;
+}
+
+.ov-svg.fading,
+.ov-shape-text.fading {
+  opacity: 0;
+}
+
+/* Text shapes drawn by the model */
+.ov-shape-text {
+  position: absolute;
+  transform: translate(-4px, -50%);
+  max-width: 320px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(12, 20, 38, 0.06);
+  background: var(--ov-bg);
+  color: var(--ov-text);
+  font-size: var(--ov-font);
+  font-weight: 600;
+  line-height: 1.35;
+  box-shadow: var(--ov-shadow);
+  white-space: pre-wrap;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+/* Remove button for a drawing */
+.anno-x {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(12, 20, 38, 0.08);
+  background: rgba(255, 255, 255, 0.96);
+  color: #0c1426;
+  font-size: 12px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.15s, background 0.15s, transform 0.15s;
+  box-shadow: 0 6px 18px rgba(20, 50, 110, 0.26);
+  z-index: 4;
+}
+
+.anno-x:hover {
+  opacity: 1;
+  background: #e5484d;
+  border-color: transparent;
+  color: #fff;
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+/* Guide step card */
+.guide-card {
+  position: absolute;
+  left: 28px;
+  bottom: 28px;
+  max-width: 390px;
+  padding: 18px 20px 18px 22px;
+  border-radius: 22px;
+  background: var(--ov-bg);
+  color: var(--ov-text);
+  border: 1px solid rgba(12, 20, 38, 0.06);
+  box-shadow: var(--ov-shadow);
+  font-size: var(--ov-font);
+  z-index: 2;
+}
+
+.guide-title {
+  font-size: calc(var(--ov-font) + 2px);
+  font-weight: 650;
+  letter-spacing: -0.2px;
+  margin-bottom: 10px;
+  color: var(--ov-text);
+}
+
+.guide-steps {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  line-height: 1.45;
+  color: color-mix(in srgb, var(--ov-text) 82%, transparent);
+}
+
+.guide-steps li::marker {
+  color: var(--ov-accent);
+  font-weight: 700;
+}
+
+.guide-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--ov-grad);
+  color: #fff;
+  border: 2px solid #ffffff;
+  box-shadow: 0 6px 18px rgba(20, 50, 110, 0.35), 0 0 0 4px color-mix(in srgb, var(--ov-accent) 22%, transparent);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  z-index: 3;
+}
+
+/* On-screen reply bubble */
+.response-bubble {
+  position: absolute;
+  left: 50%;
+  bottom: 72px;
+  transform: translateX(-50%);
+  max-width: min(640px, 80vw);
+  padding: 14px 22px;
+  border-radius: 20px;
+  background: var(--ov-bg);
+  color: var(--ov-text);
+  border: 1px solid rgba(12, 20, 38, 0.06);
+  box-shadow: var(--ov-shadow);
+  font-size: var(--ov-font);
+  line-height: 1.5;
+  font-weight: 500;
+  z-index: 2;
+  animation: rise 0.18s ease-out;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translate(-50%, 6px); }
+}
+
+/* Review card */
+.review-card {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: min(410px, 86vw);
+  padding: 18px 20px 20px;
+  border-radius: 22px;
+  background: var(--ov-bg);
+  color: var(--ov-text);
+  border: 1px solid #ffd98a;
+  box-shadow: 0 22px 56px rgba(20, 50, 110, 0.32), 0 0 0 4px rgba(251, 191, 36, 0.16);
+  font-size: var(--ov-font);
+  z-index: 6;
+  overflow: hidden;
+  animation: pop 0.16s ease-out;
+}
+
+@keyframes pop {
+  from { opacity: 0; }
+}
+
+.review-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--ov-amber);
+  margin-bottom: 5px;
+}
+
+.review-message {
+  font-size: calc(var(--ov-font) - 1px);
+  line-height: 1.48;
+  margin-bottom: 14px;
+  color: var(--ov-text);
+}
+
+.review-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.ov-btn {
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  border: 1px solid rgba(12, 20, 38, 0.14);
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--ov-text);
+  transition: filter 0.15s, transform 0.15s, background 0.15s;
+}
+
+.ov-btn:hover {
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+.ov-btn.ghost {
+  background: transparent;
+  color: color-mix(in srgb, var(--ov-text) 70%, transparent);
+}
+
+.ov-btn.ok {
+  background: var(--ov-grad);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--ov-accent) 38%, transparent);
+}
+
+.review-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(251, 191, 36, 0.2);
+}
+
+.review-progress i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #fbbf24, #f59e0b);
+  transform-origin: left center;
+  animation-name: review-shrink;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes review-shrink {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
