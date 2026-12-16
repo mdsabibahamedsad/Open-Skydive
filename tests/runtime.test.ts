@@ -191,6 +191,7 @@ function makeHarness(options: { replies: string[]; reviewOk?: boolean; config?: 
   const replies = [...options.replies];
   const reviewOk = options.reviewOk !== false;
   let frameSeq = 0;
+  let cursor = { x: 0, y: 0 };
   let session: AgentSession;
 
   const provider: ModelProvider = {
@@ -209,6 +210,11 @@ function makeHarness(options: { replies: string[]; reviewOk?: boolean; config?: 
     async start() {},
     async run(action: InputAction) {
       actions.push(action);
+      if (action.type === 'move' || action.type === 'click') {
+        cursor = { x: action.x, y: action.y };
+      } else if (action.type === 'drag') {
+        cursor = { x: action.x2, y: action.y2 };
+      }
     },
     stop() {},
   };
@@ -238,7 +244,7 @@ function makeHarness(options: { replies: string[]; reviewOk?: boolean; config?: 
     },
     onUsage: () => true,
     getDisplay: () => ({ bounds: { x: 0, y: 0, width: 1000, height: 1000 }, scaleFactor: 1 }),
-    getCursor: () => ({ x: 0, y: 0 }),
+    getCursor: () => cursor,
     sleep: async () => undefined,
   };
   session = new AgentSession(deps);
