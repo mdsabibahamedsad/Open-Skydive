@@ -23,7 +23,7 @@ Prebuilt installers and packages are built automatically via GitHub Actions for 
 ## Screenshots
 
 ### Main Workspace
-![Open Skydive Workspace](docs/screenshots/workspace.jpg)
+![Open Skydive Workspace](docs/screenshots/workspace.png)
 
 ### Top Floating Assistant Panel (Expanded & Collapsed)
 ![Floating Panel Expanded](docs/screenshots/panel-expanded.png)
@@ -31,7 +31,7 @@ Prebuilt installers and packages are built automatically via GitHub Actions for 
 ![Floating Panel Collapsed](docs/screenshots/panel-collapsed.png)
 
 ### Settings, Vision & Safety Controls
-![Settings Dialog](docs/screenshots/settings.jpg)
+![Settings Dialog](docs/screenshots/settings.png)
 
 ---
 
